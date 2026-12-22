@@ -8,6 +8,9 @@ Use the arrow keys to step through poses and the space bar to play or pause. Sel
 
 ## Fighting anatomy
 
+- [Download the complete anatomy set](https://github.com/RawPowered/movement-references-for-ai/raw/refs/heads/main/downloads/fighting-anatomy.zip) (44.5 MB) — six annotated studies, clean pose images, 19 anatomy illustrations and the offline viewer.
+- [Download the clean poses only](https://github.com/RawPowered/movement-references-for-ai/raw/refs/heads/main/downloads/clean-combat-poses.zip) (11.5 MB) — six PNGs without arrows or labels.
+
 [Six large anatomy plates and clean pose images](anatomy/README.md) cover the hip throw, palm push, foot contact and finger closure. Open **anatomy/index.html** to step through the poses or hide the guides. [Start here for AI inputs](reference-policy.json). Keep the target rig’s proportions and use the clean files for silhouette and motion.
 
 ## Combat in the round
