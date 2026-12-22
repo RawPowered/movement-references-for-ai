@@ -1,0 +1,282 @@
+{
+  "fps": 24,
+  "units": "head lengths, screen right and up",
+  "time": "t = u*u*(3-2*u), u = elapsed frames / duration",
+  "curves": [
+    {
+      "title": "Orange pelvis \u2022 Roll over the hip",
+      "from": 16,
+      "to": 31,
+      "p": [
+        [
+          0,
+          4.1
+        ],
+        [
+          -0.85,
+          6.7
+        ],
+        [
+          -3.35,
+          5.9
+        ],
+        [
+          -4.1,
+          0.65
+        ]
+      ],
+      "c": "#bf4c21",
+      "note": "Start at the turn. The pelvis rises over the supporting hip, changes direction near the apex, then drops. At the last dot, blend into the mat pose."
+    },
+    {
+      "title": "Teal wrist \u2022 Release the pulse",
+      "from": 15,
+      "to": 21,
+      "p": [
+        [
+          0,
+          4.1
+        ],
+        [
+          0.5,
+          4.05
+        ],
+        [
+          2.35,
+          4.3
+        ],
+        [
+          3.2,
+          5.25
+        ]
+      ],
+      "c": "#255baf",
+      "note": "The wrist starts almost level. Let the elbow open as the hand travels forward and up. Ease into the end of the reach before the recoil."
+    }
+  ],
+  "ring": "radius 82. Origin center. X right Y down. Angles clockwise from right in degrees. Camera radius 73.",
+  "fields": [
+    "beat",
+    "motion",
+    "muscles",
+    "camera",
+    "cut",
+    "tealX tealY orangeX orangeY cameraAngle tealFacing orangeFacing"
+  ],
+  "throw": {
+    "frames": [
+      0,
+      8,
+      16,
+      22,
+      31,
+      46
+    ],
+    "shots": [
+      [
+        "Circle in",
+        "Shift toward the inside foot. Keep the rear heel free to follow the turn.",
+        "Gluteus medius steadies the pelvis over the planted leg.",
+        "High wide \u2022 40\u00b0 down",
+        "Keep both feet and the blue rim mark visible.",
+        [
+          -30,
+          -8,
+          25,
+          -3,
+          105,
+          50,
+          140
+        ]
+      ],
+      [
+        "Close the gap",
+        "Bring the ribs closer before the hips turn. Avoid sliding the feet through the cut.",
+        "Lats draw the upper arms toward the ribs.",
+        "Over orange \u2022 8\u00b0 down",
+        "Cut on the reach. Let the near shoulder frame the grip.",
+        [
+          -11,
+          -5,
+          12,
+          1,
+          31,
+          30,
+          205
+        ]
+      ],
+      [
+        "Turn inside",
+        "Rotate the pelvis under the pair. Keep both feet down and bend the knees.",
+        "Quads control the drop. Obliques turn the ribs over the pelvis.",
+        "High angle \u2022 62\u00b0 down",
+        "Rise above the overlap to reveal the new stance.",
+        [
+          -6,
+          5,
+          6,
+          -9,
+          91,
+          112,
+          95
+        ]
+      ],
+      [
+        "Carry the arc",
+        "Follow the orange hip over teal\u2019s base. The feet trail the rotation.",
+        "Glutes and quads extend the hips and knees. Trunk muscles brace.",
+        "Low wide \u2022 8\u00b0 up",
+        "Cut when the feet leave the mat. Keep the head and hips separated in silhouette.",
+        [
+          -6,
+          5,
+          7,
+          0,
+          100,
+          137,
+          144
+        ]
+      ],
+      [
+        "Catch the descent",
+        "Orange settles onto the mat. Teal bends the knee and posts one hand.",
+        "Quads slow the lowering of the pelvis. Triceps support the posting arm.",
+        "Overhead \u2022 70\u00b0 down",
+        "Cut wide on contact. Leave room for the trailing leg.",
+        [
+          -23,
+          2,
+          18,
+          18,
+          98,
+          35,
+          225
+        ]
+      ],
+      [
+        "Release",
+        "Teal stands while orange props up. Let the arms and head settle last.",
+        "Glutes extend the standing hip. Triceps support the seated pose.",
+        "Wide \u2022 28\u00b0 down",
+        "Match the opening rim marker before returning control.",
+        [
+          -36,
+          -6,
+          28,
+          16,
+          105,
+          20,
+          195
+        ]
+      ]
+    ]
+  },
+  "pulse": {
+    "frames": [
+      0,
+      7,
+      15,
+      21,
+      32,
+      48
+    ],
+    "shots": [
+      [
+        "Read the spacing",
+        "The lead foot stays loaded as the rear knee softens. The step will travel across the ring.",
+        "Hip abductors stabilize the stance.",
+        "High wide \u2022 35\u00b0 down",
+        "Frame the empty lane beside orange.",
+        [
+          -34,
+          8,
+          36,
+          -5,
+          88,
+          350,
+          165
+        ]
+      ],
+      [
+        "Step off line",
+        "Move the lead foot diagonally and let the trailing heel follow. The gap now runs across the mat.",
+        "The calf lifts the heel. Gluteus medius holds the loaded hip.",
+        "Tracking wide \u2022 30\u00b0 down",
+        "Slide toward the new axis. Hold both fighters in view.",
+        [
+          -20,
+          -17,
+          30,
+          2,
+          108,
+          20,
+          167
+        ]
+      ],
+      [
+        "Gather",
+        "Lower the pelvis between the feet. Draw the hands back toward the waist.",
+        "Quads lengthen under load. Biceps bend the elbows.",
+        "Three-quarter \u2022 15\u00b0 down",
+        "Move toward teal. Keep the lead foot clear of the hands.",
+        [
+          -18,
+          -21,
+          23,
+          7,
+          140,
+          34,
+          206
+        ]
+      ],
+      [
+        "Release",
+        "Drive the hips forward and arc the palms out. Orange travels away on a separate airborne path.",
+        "Glutes extend the rear hip. Triceps open the elbow and serratus draws the shoulder blade forward.",
+        "Low wide \u2022 6\u00b0 up",
+        "Cut low as the hands pass the ribs. Keep the airborne feet clear of the floor.",
+        [
+          -9,
+          -12,
+          35,
+          15,
+          116,
+          32,
+          212
+        ]
+      ],
+      [
+        "Land",
+        "Place the returning foot, then let the knee and hand settle. Spread these contacts over several frames.",
+        "Quads slow the knee bend. Shoulder and triceps brace the hand contact.",
+        "High wide \u2022 50\u00b0 down",
+        "Reveal the distance to the rim before the foot touches down.",
+        [
+          -10,
+          -11,
+          49,
+          26,
+          101,
+          32,
+          212
+        ]
+      ],
+      [
+        "Recover",
+        "Return the hips over the stance. Hold orange low while teal rises and the wrists relax.",
+        "Hip and knee extensors return teal to standing.",
+        "Wide \u2022 28\u00b0 down",
+        "Settle on the diagonal with the center circle visible.",
+        [
+          -17,
+          -15,
+          47,
+          25,
+          112,
+          32,
+          212
+        ]
+      ]
+    ]
+  }
+}

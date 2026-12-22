@@ -6,6 +6,10 @@
 
 Use the arrow keys to step through poses and the space bar to play or pause. Select **Footwork** for a closer look at ground contact or **All 8** for the entire sequence.
 
+## Combat in the round
+
+[Open the four illustrated studies](arena/README.md) for muscle landmarks, a hip throw, a fantasy palm release and motion curves. The separate **arena/index.html** viewer includes rotating camera maps.
+
 ## Image index
 
 These AI-generated poses are visual references. Independently generated views can differ in stance, anatomy and contact timing. The three footwork studies have separate timing. For the side kick, check the landing study before keying the supporting foot in frame 7.

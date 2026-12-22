@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Combat in the round • Movement atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#15242b;color:#f6f3ea;font-family:Arial,sans-serif}nav,main{max-width:1480px;margin:auto}nav{padding:15px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}button,a{font:inherit;cursor:pointer;color:inherit;border:1px solid #57717a;background:none;text-decoration:none;padding:9px 14px;border-radius:6px}button.active{background:#95e4ce;color:#14272d}nav b{margin-right:auto;letter-spacing:2px}main{background:#faf7ee;color:#192e37;padding:3.3%}header{border-top:3px solid;padding-top:18px;display:flex;justify-content:space-between;align-items:center}em,small{font-style:normal;font-weight:700;color:#096f69;font-size:16px;letter-spacing:2px}h1,h2,h3,p{margin:0}h1{font: bold 50px Georgia;margin:14px 0 8px;letter-spacing:-1.5px}h2{font: bold 30px Georgia}h3{font-size:19px;margin:6px 0}p{font-size:19px;line-height:1.38}section{display:grid;grid-template-columns:1fr 1fr;gap:30px 32px;margin:22px 0}article{border-top:2px solid;padding-top:10px;min-width:0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row>div{flex:1}svg{width:100%;display:block}figure{margin:12px 0;position:relative;overflow:hidden;background:white}figure img{position:absolute;width:200%;height:300%}figure svg{position:relative}aside{border-top:1px solid #9ea8a4;margin-top:10px;padding-top:10px}aside p{font-size:17px}strong{color:#006c66}.map{width:164px;flex:none}footer{border-top:2px solid;padding:13px 0 0;line-height:1.4;font-size:17px}.legend{margin-top:17px;color:#31515a;font-size:17px}input{width:175px;accent-color:#efac57}label{font-size:14px} .ref{grid-template-columns:repeat(3,1fr)}.ref p{font-size:17px}.print nav{display:none}.print main{width:1440px;max-width:none;padding:46px}
+@media(max-width:900px){section,.ref{grid-template-columns:1fr}h1{font-size:34px}.map{width:124px}small,em{font-size:13px}.row p,aside p{font-size:16px}.atlas{overflow:auto}.atlas svg{min-width:950px}}
+</style>
+<body><nav><b>IN THE ROUND</b><button onclick="show(0)">01 Anatomy</button><button onclick="show(1)">02 Hip throw</button><button onclick="show(2)">03 Wind pulse</button><button onclick="show(3)">04 Curves</button><label>Ring rotation <input id="yaw" type="range" min="-180" max="180" value="0" oninput="rotate()"> <span id="deg">0°</span></label></nav><main></main>
+<script>
+const ink='#1c333d',paper='#faf7ee',aqua='#087c76',blue='#255baf',rust='#bf4c21',gold='#e29035',red='#b84644',rose='#dd816d',skin='#edceae',deep='#8c3938'
+const path=(d,c=ink,w=2,f='none',extra='')=>'<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>'
+const dot=(x,y,r=5,c=paper,s=ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="2"/>'
+const text=(x,y,s,size=18,c=ink,anchor='start')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+anchor+'" font-weight="bold">'+s+'</text>'
+const group=(t,b)=>'<g transform="'+t+'">'+b+'</g>',svg=(w,h,b)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+b+'</svg>'
+const arrow=(d,c=rust,w=4)=>path(d,'white',w+3)+path(d,c,w,'none','marker-end="url(#'+c.slice(1)+')"')
+const markers=svg(1,.001,'<defs>'+[rust,blue,aqua,ink].map(c=>'<marker id="'+c.slice(1)+'" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L11 5L0 10L3 5Z" fill="'+c+'"/></marker>').join('')+'</defs>').replace('<svg ','<svg style="height:0;position:absolute" ')
+function model(back){
+let m=(d,f=rose)=>path(d,deep,1.7,f),l=d=>path(d,deep,1.3)
+let half=path('M0 0 Q42 0 38 52 L33 79 L24 90 L25 114 Q39 127 84 137 Q126 139 128 177 L140 224 Q152 251 148 280 Q167 316 164 345 L172 397 L188 424 L185 472 Q179 494 173 484 L164 467 L154 435 Q148 460 142 451 L149 400 L131 344 L123 288 L101 238 L88 210 L68 300 Q63 320 81 360 Q104 420 82 485 L75 577 L78 603 Q89 656 73 700 L65 762 L78 791 Q76 800 39 799 L32 778 L37 756 L26 659 L31 593 L15 527 L0 442',ink,2.3,skin)
+half+=m('M25 86 L24 130 L3 154 Z')+m('M27 109 Q34 125 87 137 L48 157 L22 144Z',red)
+half+=m('M90 138 Q130 140 126 190 L116 220 Q108 198 78 176 Q70 151 90 138Z',red)+l('M94 143 Q107 152 116 203 M100 144 Q119 158 119 186')
+half+=m('M112 198 Q143 227 141 265 L140 283 Q125 263 112 242Z',back?red:deep)+m('M92 191 Q125 212 127 267 L134 291 Q113 262 100 232Z',back?rose:red)
+half+=m('M140 268 Q170 309 160 348 L168 393 L149 341Z',red)+m('M126 285 Q145 296 156 384 L146 376 L130 324Z')+l('M154 396L155 430 M163 399L169 438 M168 440L180 478 M177 435L185 464')
+if(back)half+=m('M0 80 L23 94 Q29 121 91 140 Q51 151 42 190 L0 270Z',rose)+m('M44 182 L82 170 L96 210 Q66 279 50 291 L6 329 L23 244Z',red)+m('M3 253 Q25 260 16 339 L3 366Z',deep)+m('M61 266 L74 335 L23 352Z')+m('M3 373 Q21 332 73 345 L88 385 L64 436 Q8 455 3 420Z',red)+l('M8 388Q45 359 75 370 M9 411 Q44 383 76 381 M13 423 Q43 408 72 394 M7 103L54 141 M5 215L40 174 M49 257 L83 202')
+else{
+half+=m('M2 148 Q46 139 74 155 L103 204 Q53 229 3 211Z',red)+l('M7 156 L74 165 M6 173L86 183 M7 195L86 194')
+half+=m('M45 221 L87 207 L66 304 L72 341 L28 358 L39 284Z',rose)+l('M48 246L82 220 M46 268L78 241 M44 292L71 265 M44 316L65 292')
+for(let i=0;i<4;i++)half+=group('translate(0 '+(221+i*34)+')',m('M3 0Q22 -3 36 6L32 32L3 30Z',red))
+half+=path('M0 351 L70 330L88 392L44 428L0 445',ink,2,'#36535b')
+}
+if(back)half+=m('M17 437 Q57 457 55 526L36 583 Q38 539 17 493Z')+m('M60 441 Q95 414 78 505L70 579 Q54 533 60 441Z',red)+l('M69 448L70 529 M34 457L47 524')
+else half+=m('M73 408 Q102 441 74 534 L65 579 Q55 529 73 408Z',red)+m('M46 420 Q77 435 54 551 L49 573 Q19 508 46 420Z',rose)+m('M19 451 Q23 533 35 569 Q55 596 47 555Z',red)+l('M53 436Q44 472 50 526 M78 430Q88 470 73 506')+path('M34 575 Q58 566 69 582L59 608 L42 608Z',deep,1.4,'#fcdfbd')
+half+=m('M34 610 Q13 652 47 706 L49 750 L53 683 L49 633Z',back?red:rose)+m('M65 610 Q96 651 64 701 L57 738 L54 678Z',back?rose:red)+l('M43 755L38 780 M62 761L74 792 M50 777L51 796 M59 777L61 796')
+return half+group('scale(-1 1)',half)+path('M-37 53 Q-48 -1 0 0 Q45 0 37 54 '+(back?'L22 82 H-22Z':'L28 29 Q-13 38 -31 27Z'),ink,2,ink)+(back?l('M0 92V347'):path('M-25 48L-8 50 M8 50L25 48 M0 53L-4 66L3 67 M-9 77H9 M-22 91 Q0 112 22 91',ink,2))}
+function anatomy(){
+let a=''
+for(let i=0;i<=8;i++){let y=68+i*100;a+=path('M275 '+y+'H1065','#c6cfcb',1.3)+text(671,y+17,i+' H',14,aqua,'middle')}
+for(let k=0;k<2;k++){
+let x=k?894:446
+a+=text(x,38,k?'POSTERIOR':'ANTERIOR',18,aqua,'middle')+group('translate('+x+' 68)',model(k))
+let labels=k?[['Trapezius',24,129,98],['Latissimus dorsi',58,226,210],['Triceps',124,239,263],['Spinal extensors',10,301,328],['Gluteus maximus',42,398,403],['Hamstrings',68,490,511],['Gastrocnemius',44,650,649],['Achilles tendon',53,736,755]]:[['Deltoid',107,164,118],['Pectoralis major',41,186,183],['Biceps',115,231,241],['Rectus abdominis',15,274,293],['External oblique',55,311,349],['Quadriceps',53,490,498],['Patella',52,589,579],['Tibialis anterior',66,663,689]]
+for(let [name,dx,dy,end] of labels){let s=k?1:-1,u=x+s*dx,v=dy+68,w=k?1110:231;a+=path('M'+u+' '+v+'L'+(w-s*24)+' '+(end+68)+'H'+w,ink,1.5)+dot(u,v,3.6)+text(w+7*s,end+74,name,18,ink,k?'start':'end')}
+}
+a+=path('M671 68V868',aqua,2)
+for(let [y,txt] of [[0,'Crown'],[100,'Chin'],[160,'Shoulder'],[280,'Elbow'],[400,'Hip / wrist'],[590,'Knee'],[764,'Ankle'],[800,'Sole']])a+=path('M660 '+(68+y)+'h22',aqua,2)+text(671,58+y,txt+'  '+(y/100).toFixed(2),15,ink,'middle')
+return '<div class="atlas">'+svg(1348,895,a)+'</div><section class="ref">'+[
+['Arm chain','Shoulder to elbow drops 1.20 H. Elbow to wrist drops another 1.20 H. The angled arm makes the actual segments slightly longer.'],
+['Leg chain','Hip to knee drops 1.90 H. Knee to ankle drops 1.74 H. The ankle sits 0.36 H above the floor.'],
+['Scale for a rig','At 180 cm standing height, H is 22.5 cm. The hip is 90 cm above the floor and the knee is 47.25 cm above it.']].map(([h,b])=>'<article><h3>'+h+'</h3><p>'+b+'</p></article>').join('')+'</section>'}
+const polar=(a,r)=>[Math.cos(a*Math.PI/180)*r,Math.sin(a*Math.PI/180)*r]
+function link(a,b,r,c,type=0){
+let [x,y]=a,angle=Math.atan2(b[1]-y,b[0]-x),len=Math.hypot(b[1]-y,b[0]-x)
+let seg=path('M-6 -8 Q19 -16 52 -10 L97 -6 Q110 0 97 6 Q28 16 -9 8Z',ink,1.7,c)
+seg+=path(type?'M2 -8Q27 -16 64 -4Q43 3 3 2Z M5 5Q36 1 89 4Q30 10 5 5Z':'M4 -8 Q35 -14 90 -4 Q35 5 4 -8Z M5 5 Q44 -4 82 5 Q37 14 5 5Z',ink,1.15,type?'#ecab84':'#f4c29c')
+return group('translate('+a+') rotate('+(angle*180/Math.PI)+') scale('+len/100+' '+r/12+')',seg)}
+function ik(p,q,l,m,s){
+let x=q[0]-p[0],y=q[1]-p[1],d=Math.hypot(x,y),u=(d*d+l*l-m*m)/(2*d),v=s*Math.sqrt(Math.max(0,l*l-u*u))
+return [p[0]+(x*u-y*v)/d,p[1]+(y*u+x*v)/d]}
+function figure(H,S,back,front,wrist,col,face=1,heel=0,i=-1){
+let a='',teal=col===aqua,far=teal?'#4d9391':'#cd845c'
+function leg(foot,d,raise){
+let ank=[foot[0]-(raise?2:0),foot[1]-10-raise],k=ik(H,ank,59,54,-face)
+a+=link(H,k,15,d?far:col)+link(k,ank,10,d?'#bb9379':skin,1)
+a+=group('translate('+ank+') scale('+face+' 1) rotate('+(raise?21:0)+')',path('M-6 -4Q-12 5 -6 10H22Q28 7 17 4L6 -2Z',ink,2,skin))
+if(!(i===3&&!teal))a+=path('M'+(foot[0]-face*(raise?-11:7))+' '+(foot[1]+3)+'h'+(face*(raise?11:28)),aqua,5)+dot(...k,4)+dot(...ank,3)
+}
+function arm(p,d){
+let q=ik(S,p,41,36,face)
+a+=link(S,q,10,d?far:skin)+link(q,p,8,d?'#c29879':skin,1)+dot(...q,3.6)
+a+=group('translate('+p+') scale('+face+' 1)',path('M-5 5L-6 -6L-2 -17Q2 -21 3 -13L6 -3L11 -6L9 2L3 7Z',ink,1.6,skin))+dot(...p,3)}
+leg(back,1,heel)
+arm([wrist[0]-face*13,wrist[1]-12],1)
+let ang=Math.atan2(S[0]-H[0],H[1]-S[1])*180/Math.PI
+a+=group('translate('+H+') rotate('+ang+') scale('+face+' 1)',path('M-17 1Q-20 -28 -23 -53Q-23 -79 0 -81 Q26 -79 21 -52 L14 -24L22 6 Q4 17 -17 1Z',ink,2,col)+path('M-15 -58 Q5 -64 20 -54 M-18 -36L12 -16M-18 -28L10 -9M-15 -21L7 -4','#f6ddae',1.7)+path('M-17 -6Q0 -12 18 -6L19 1Q0 -4 -17 2Z',ink,1.5,paper))
+leg(front,0,0)
+a+=group('translate('+S+') scale('+face+' 1)',path('M-9 1L-7 -16Q-17 -30 -7 -39 Q12 -46 16 -32 L19 -22 L15 -21L13 -13L6 -12L7 -6Z',ink,1.8,skin)+path('M-8 -15Q-26 -47 5 -45L18 -37L13 -32L1 -32Z',ink,2,ink)+path('M10 -28l5 1',ink,2))
+arm(wrist,0)
+a+=dot(...H,5,paper,ink)+dot(...S,5,paper,ink)
+return a}
+function pulse(i){
+let poses=[
+[[141,233],[150,162],[98,330],[188,330],[201,156],0],
+[[172,221],[180,150],[103,312],[213,312],[222,148],5],
+[[151,242],[165,171],[80,334],[225,334],[204,214],0],
+[[196,247],[228,182],[109,332],[270,332],[304,176],8],
+[[195,235],[209,164],[116,325],[251,325],[262,188],4],
+[[164,218],[165,146],[124,330],[202,330],[211,183],0]][i]
+let [h,s,b,f,w,lift]=poses
+let d='<rect width="620" height="420" fill="#f2f1e9"/><ellipse cx="310" cy="299" rx="368" ry="112" fill="#e2e4de" stroke="#819590" stroke-width="3"/><ellipse cx="310" cy="299" rx="162" ry="52" fill="none" stroke="white" stroke-width="2"/>'
+d+=path('M0 299H620M310 188V410','#b8c4bd',1.5)+path('M310 191v14',blue,6)
+d+=figure(h,s,b,f,w,aqua,1,lift)
+if(i<3)d+=figure([450-i*18,230],[440-i*18,159],[497-i*18,330],[395-i*18,330],[389-i*18,147],rust,-1)
+if(i==3){
+d+=group('rotate(39 461 186)',figure([461,186],[463,114],[526,282],[400,263],[408,134],rust,-1,0,3))
+d+=path('M307 163 Q355 153 393 172 M307 181 Q352 207 383 188',aqua,3)+arrow('M332 235Q377 173 335 109',aqua,4)+arrow('M428 259 Q501 225 546 165')
+}
+if(i>=4){
+let dx=i==4?0:12,dy=i==4?0:-19
+d+=group('translate('+dx+' 0)',link([465,276],[515,323],16,rust)+link([515,323],[560,322],10,skin,1)+link([465,276],[411,263],16,rust)+link([411,263],[399,321],10,skin,1)+path('M390 330H414 M502 336H557',aqua,5)+path('M381 326L405 317L413 326Z',ink,2,skin)+path('M445 280L'+(393-dy)+' '+(229+dy)+'q7 -30 36 -22L485 262L480 279Z',ink,2,rust)+link([411-dy,220+dy],[396-dy,202+dy],8,skin)+dot(395-dy,200+dy,17,skin,ink)+path('M'+(387-dy)+' '+(201+dy)+'l6 2',ink,2)+path('M'+(378-dy)+' '+(200+dy)+'q10 -26 32 -9',ink,6)+link([420-dy,223+dy],[402,260+dy],10,skin)+link([402,260+dy],i==4?[379,317]:[386,263],8,skin,1)+dot(...(i==4?[379,317]:[386,263]),8,skin)+dot(465,276,5))
+if(i==4)d+=arrow('M551 171 Q579 230 532 302')
+else d+=arrow('M361 246 Q345 203 376 162')
+}
+let arcs=[
+['M111 268Q146 287 180 259','M185 343Q220 339 237 308'],
+['M115 251Q139 209 157 215','M162 324Q215 365 247 308'],
+['M122 188Q102 241 143 255','M244 145Q261 200 218 215'],
+['M135 282Q170 280 190 265','M231 233Q298 234 317 186'],
+['M231 244Q202 238 199 210','M313 135Q330 180 279 189'],
+['M210 253Q177 257 169 233','M256 131Q273 181 228 198']][i]
+d+=arrow(arcs[0],rust)+arrow(arcs[1],blue)
+return svg(620,420,group('translate(-30 -43) scale(1.1)',d))}
+const toss=[
+['Circle in','Shift toward the inside foot. Keep the rear heel free to follow the turn.','Gluteus medius steadies the pelvis over the planted leg.','High wide • 40° down','Keep both feet and the blue rim mark visible.',[-30,-8,25,-3,105,50,140]],
+['Close the gap','Bring the ribs closer before the hips turn. Avoid sliding the feet through the cut.','Lats draw the upper arms toward the ribs.','Over orange • 8° down','Cut on the reach. Let the near shoulder frame the grip.',[-11,-5,12,1,31,30,205]],
+['Turn inside','Rotate the pelvis under the pair. Keep both feet down and bend the knees.','Quads control the drop. Obliques turn the ribs over the pelvis.','High angle • 62° down','Rise above the overlap to reveal the new stance.',[-6,5,6,-9,91,112,95]],
+['Carry the arc','Follow the orange hip over teal’s base. The feet trail the rotation.','Glutes and quads extend the hips and knees. Trunk muscles brace.','Low wide • 8° up','Cut when the feet leave the mat. Keep the head and hips separated in silhouette.',[-6,5,7,0,100,137,144]],
+['Catch the descent','Orange settles onto the mat. Teal bends the knee and posts one hand.','Quads slow the lowering of the pelvis. Triceps support the posting arm.','Overhead • 70° down','Cut wide on contact. Leave room for the trailing leg.',[-23,2,18,18,98,35,225]],
+['Release','Teal stands while orange props up. Let the arms and head settle last.','Glutes extend the standing hip. Triceps support the seated pose.','Wide • 28° down','Match the opening rim marker before returning control.',[-36,-6,28,16,105,20,195]]]
+const wind=[
+['Read the spacing','The lead foot stays loaded as the rear knee softens. The step will travel across the ring.','Hip abductors stabilize the stance.','High wide • 35° down','Frame the empty lane beside orange.',[-34,8,36,-5,88,350,165]],
+['Step off line','Move the lead foot diagonally and let the trailing heel follow. The gap now runs across the mat.','The calf lifts the heel. Gluteus medius holds the loaded hip.','Tracking wide • 30° down','Slide toward the new axis. Hold both fighters in view.',[-20,-17,30,2,108,20,167]],
+['Gather','Lower the pelvis between the feet. Draw the hands back toward the waist.','Quads lengthen under load. Biceps bend the elbows.','Three-quarter • 15° down','Move toward teal. Keep the lead foot clear of the hands.',[-18,-21,23,7,140,34,206]],
+['Release','Drive the hips forward and arc the palms out. Orange travels away on a separate airborne path.','Glutes extend the rear hip. Triceps open the elbow and serratus draws the shoulder blade forward.','Low wide • 6° up','Cut low as the hands pass the ribs. Keep the airborne feet clear of the floor.',[-9,-12,35,15,116,32,212]],
+['Land','Place the returning foot, then let the knee and hand settle. Spread these contacts over several frames.','Quads slow the knee bend. Shoulder and triceps brace the hand contact.','High wide • 50° down','Reveal the distance to the rim before the foot touches down.',[-10,-11,49,26,101,32,212]],
+['Recover','Return the hips over the stance. Hold orange low while teal rises and the wrists relax.','Hip and knee extensors return teal to standing.','Wide • 28° down','Settle on the diagonal with the center circle visible.',[-17,-15,47,25,112,32,212]]]
+const arcs=[
+['M74 313Q91 255 151 245','M219 370Q297 395 357 345'],
+['M67 223Q93 150 171 160','M304 342Q354 301 339 262'],
+['M172 213Q118 291 234 350','M287 346Q356 375 396 290'],
+['M455 170Q318 26 166 128','M525 52Q586 116 536 197'],
+['M542 85Q542 177 472 214','M70 212Q45 287 117 324'],
+['M86 227Q74 128 133 79','M536 247Q522 175 468 140']]
+const joints=[
+[[171,117],[156,184],[139,252],[60,339],[496,229],[398,282],[402,378]],
+[[172,150],[178,282],[302,304],[354,195]],
+[[254,220],[212,287],[207,320],[369,302],[388,354],[378,161]],
+[[315,112],[437,65],[516,40],[184,292],[131,380],[413,306],[464,379]],
+[[196,138],[165,238],[198,254],[258,201],[365,303],[278,285],[430,240]],
+[[164,158],[147,230],[127,296],[391,297],[355,216],[492,292]]]
+const contacts=[[[43,394,37],[188,267,50],[365,413,62],[530,361,49]],[],[[185,357,32],[383,389,29],[403,348,25]],[[93,410,68],[458,414,58]],[[143,255,40],[192,276,40],[258,230,34],[475,365,36]],[[109,322,40],[191,279,38],[292,302,42],[491,311,36]]]
+function shot(i){return '<figure><img alt="Two fighters demonstrating '+toss[i][0]+'" src="throw.png" style="left:'+(-100*(i%2))+'%;top:'+(-100*Math.floor(i/2))+'%">'+svg(620,420,arrow(arcs[i][0])+arrow(arcs[i][1],blue)+joints[i].map(([x,y])=>dot(x,y,5)).join('')+contacts[i].map(([x,y,w])=>path('M'+x+' '+y+'h'+w,'white',8)+path('M'+x+' '+y+'h'+w,aqua,5)).join(''))+'</figure>'}
+function map(arr,i){
+let [x,y,u,v,r,j,k]=arr[i][5],point=(x,y,a,c)=>group('translate('+x+' '+y+') rotate('+a+')',dot(0,0,8,c,'white')+path('M8 -5L17 0L8 5Z',c,1,c))
+let [cx,cy]=polar(r,73),prev=arr[Math.max(i-1,0)][5],body=dot(0,0,82,'#eef0e9','#8ca39e')+dot(0,0,35,'none','#c3d3cd')+path('M0 -83v9',blue,7)
+body+=path('M'+cx+' '+cy+' L'+x+' '+y+' L'+u+' '+v+'Z',blue,1,'#d4e3f5')+path('M'+prev[0]+' '+prev[1]+' Q'+(x-9)+' '+(prev[1]-8)+' '+x+' '+y,aqua,2)+path('M'+prev[2]+' '+prev[3]+' Q'+(u+5)+' '+(prev[3]+4)+' '+u+' '+v,rust,2)
+body+=point(x,y,j,aqua)+point(u,v,k,rust)+group('translate('+cx+' '+cy+') rotate('+(r+180)+')',path('M-6 -7H6V7H-6Z M6 -2L12 -6V6L6 2Z',blue,1,blue))
+return '<div class="map">'+svg(180,180,'<g class="spin" transform="translate(90 90)">'+body+'</g>')+'</div>'}
+const $=q=>document.querySelector(q)
+function rotate(){let n=$('#yaw').value;$('#deg').textContent=n+'°';document.querySelectorAll('.spin').forEach(el=>el.setAttribute('transform','translate(90 90) rotate('+n+')'))}
+const curves=[
+{title:'Orange pelvis • Roll over the hip',from:16,to:31,p:[[0,4.1],[-0.85,6.7],[-3.35,5.9],[-4.1,.65]],c:rust,note:'Start at the turn. The pelvis rises over the supporting hip, changes direction near the apex, then drops. At the last dot, blend into the mat pose.'},
+{title:'Teal wrist • Release the pulse',from:15,to:21,p:[[0,4.1],[.5,4.05],[2.35,4.3],[3.2,5.25]],c:blue,note:'The wrist starts almost level. Let the elbow open as the hand travels forward and up. Ease into the end of the reach before the recoil.'}]
+function chart(o){
+let m=o.p.map(([x,y])=>[o.c===rust?501+x*94:98+x*133,364-(y-(o.c===rust?0:3.5))*(o.c===rust?47:129)])
+let d=''
+for(let i=0;i<9;i++)d+=path('M36 '+(44+40*i)+'h556','#d6deda',1)
+d+=path('M'+m[0]+' L'+m[1]+' L'+m[2]+' L'+m[3],ink,1.7,'none','stroke-dasharray="6 6"')+arrow('M'+m[0]+' C'+m[1]+' '+m[2]+' '+m[3],o.c,5)
+for(let i=0;i<4;i++)d+=dot(...m[i],6,paper,ink)+text(m[i][0]+(i===0||i===3?(o.c===rust?1:-1)*(i===0?24:-24):0),m[i][1]+(i===0||i===3?4:(o.c===rust?-15:24)),'P'+i,16,ink,'middle')
+for(let i=1;i<o.to-o.from;i++){
+let u=i/(o.to-o.from),v=1-u,t=u*u*(3-2*u),s=1-t
+let p=[0,1].map(k=>s*s*s*m[0][k]+3*s*s*t*m[1][k]+3*s*t*t*m[2][k]+t*t*t*m[3][k])
+d+=dot(...p,4,paper,o.c)}
+return '<article><small>F '+o.from+' – '+o.to+'</small><h2>'+o.title+'</h2>'+svg(630,400,d)+'<p>'+o.note+'</p><aside>'+o.p.map((p,i)=>'<p><strong>P'+i+'</strong> &nbsp; ('+p.join(', ')+') H</p>').join('')+'</aside></article>'}
+function timing(){
+document.querySelectorAll('button').forEach((e,i)=>e.className=i===3?'active':'')
+$('label').hidden=true
+$('main').innerHTML=markers+'<header><em>COMBAT MOTION &nbsp; / &nbsp; 04</em><small>INTERPOLATION</small></header><h1>Shape the arc, then space the frames</h1><p>These are proposed side-view curves for a first animation pass. Keep the camera fixed while checking them. Each small dot marks one frame at 24 fps. Wider gaps show faster travel.</p><section>'+curves.map(chart).join('')+'</section><footer>Coordinates use head units (H). Set x to zero at the first pose, positive to screen right. Measure y up from the floor. P0 and P3 are endpoints. P1 and P2 are Bézier handles. The axes are scaled independently for readability. Use the listed coordinates when rebuilding the curves.</footer>'}
+
+function show(page){if(page===3)return timing();
+let arr=page===1?toss:wind
+document.querySelectorAll('button').forEach((e,i)=>e.className=i===page?'active':'')
+$('label').hidden=!page
+$('main').innerHTML=markers+'<header><em>COMBAT MOTION &nbsp; / &nbsp; 0'+(page+1)+'</em><small>'+['FORM & SCALE','ROTATION & CONTACT','TRANSFER & RECOIL'][page]+'</small></header><h1>'+['A proportional rig for movement','Hip throw · Follow the pelvis','Wind pulse · Step off the line'][page]+'</h1><p>'+['Use the crown-to-chin distance as one head unit (H). The center ruler gives vertical drops from the crown in a neutral pose.','The clinch hides the footwork. Go high to show the turn, then low to separate the airborne legs from the mat.','Use the pose diagrams for body mechanics. The overhead maps show the sidestep in depth. The camera notes suggest how to film it.'][page]+'</p>'+
+(page?'<div class="legend"><b style="color:#bf4c21">Body arc</b> &nbsp; • &nbsp; <b style="color:#255baf">Limb arc</b> &nbsp; • &nbsp; ○ Joint center &nbsp; • &nbsp; <strong>Ground contact</strong> &nbsp; / &nbsp; Map triangles show facing. Blue marks the camera and sight lines.</div><section>'+arr.map(([h,b,m,c,n],i)=>'<article><div class="row"><h2>0'+(i+1)+' &nbsp; '+h+'</h2><small>F '+String((page===1?[0,8,16,22,31,46]:[0,7,15,21,32,48])[i]).padStart(2,'0')+'</small></div>'+(page===1?shot(i):'<figure>'+pulse(i)+'</figure>')+'<div class="row">'+map(arr,i)+'<div><h3>'+c+'</h3><p>'+n+'</p></div></div><aside><p><strong>Motion</strong> &nbsp;'+b+'</p><p><strong>Muscles</strong> &nbsp;'+m+'</p></aside></article>').join('')+'</section>':anatomy())+
+'<footer>'+(page?'F = suggested frame at 24 fps. Curves indicate the intended travel through a pose. Joint centers, muscle roles and camera plans are illustrative.':'This eight-head construction is a drawing convention. Muscle boundaries are simplified. Transfer the ratios to your rig in its neutral pose before applying foreshortening.')+'</footer>'
+rotate()}
+show(0)
+</script></body></html>
