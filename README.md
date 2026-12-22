@@ -1,4 +1,10 @@
-# Martial arts motion references
+# Movement references for animation
+
+## Friendly interactions
+
+[Browse six full-body images and pose guides](social/README.md) or [download the ZIP](https://github.com/RawPowered/movement-references-for-ai/raw/refs/heads/main/downloads/friendly-interactions.zip). Open **social/index.html** to trace either person's arms and legs across a handshake, shared pose or playful shoulder bump. The AI-generated PNGs are unmarked.
+
+## Martial arts
 
 45 photorealistic PNG sheets cover 15 movements and studies. Each sheet contains eight frames. Read left to right across the top row, then the bottom row.
 

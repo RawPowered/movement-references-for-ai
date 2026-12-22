@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two people in motion</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui;margin:auto;background:#faf8f4;color:#172a36;max-width:1550px}
+main{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(360px,1fr);gap:3vw;align-items:center;padding:3vh 3vw}
+svg{display:block;margin:auto;width:100%;height:94vh}
+nav,section{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button,a{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #c1c9ca;border-radius:6px;padding:7px 12px;text-decoration:none}
+button[aria-pressed=true]{background:#172a36;color:white;border-color:transparent}
+#blue[aria-pressed=true]{background:#114bbd}#orange[aria-pressed=true]{background:#b84514}
+h1{font:normal clamp(32px,3vw,56px)/1.08 Georgia;margin:.4em 0}
+b{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:#425765}
+p{margin:4px 0 16px}small{color:#506371;display:block;margin-top:12px}
+@media(max-width:850px){main{display:flex;flex-direction:column;padding:12px}svg{height:58vh}aside{max-width:640px}nav{margin-top:5px}}
+</style>
+<main>
+<svg id="art" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+<aside><b>Two people in motion</b>
+<nav aria-label="Choose pose"></nav>
+<h1></h1>
+<b>Contact</b><p id="contact"></p>
+<b>Spacing</b><p id="spacing"></p>
+<b>Support</b><p id="feet"></p>
+<b>Trace limbs</b>
+<section><button id="blue" aria-pressed="false">Blue</button><button id="orange" aria-pressed="false">Orange</button><a target="_blank" id="source">Clean PNG ↗</a></section>
+<small>Toggle each person separately. Lines follow approximate 2D limb paths, including hidden parts. They give no depth or bone lengths. AI-generated poses. Use ← and → to change images.</small>
+</aside></main>
+<script>
+const data={
+  "source": "Synthetic stills. Independent poses with different framing.",
+  "coordinates": "Approximate 2D guides in the original PNG. Origin top left, x right and y down. Left and right belong to the person. Hidden points are estimates.",
+  "arm": [
+    "shoulder",
+    "elbow",
+    "wrist",
+    "palm"
+  ],
+  "leg": [
+    "hip",
+    "knee",
+    "ankle",
+    "toe"
+  ],
+  "identity": {
+    "blue": "man at screen left",
+    "orange": "woman at screen right"
+  },
+  "poses": [
+    {
+      "title": "Side by side",
+      "file": "poses/01-side-by-side.png",
+      "size": [
+        1122,
+        1402
+      ],
+      "contact": "No contact.",
+      "spacing": "Follow the strip of background between the hanging arms down to the shoes. Orange rests her left hand on her own hip.",
+      "feet": "Each person stands on a separate pair of feet. Blue angles his right leg out to the side.",
+      "blue": {
+        "right_arm": [
+          [
+            186,
+            308
+          ],
+          [
+            144,
+            505
+          ],
+          [
+            129,
+            708
+          ],
+          [
+            133,
+            758
+          ]
+        ],
+        "left_arm": [
+          [
+            450,
+            324
+          ],
+          [
+            489,
+            514
+          ],
+          [
+            500,
+            713
+          ],
+          [
+            494,
+            769
+          ]
+        ],
+        "right_leg": [
+          [
+            234,
+            715
+          ],
+          [
+            175,
+            954
+          ],
+          [
+            109,
+            1232
+          ],
+          [
+            79,
+            1348
+          ]
+        ],
+        "left_leg": [
+          [
+            395,
+            717
+          ],
+          [
+            365,
+            950
+          ],
+          [
+            344,
+            1256
+          ],
+          [
+            393,
+            1350
+          ]
+        ],
+        "partly_hidden": []
+      },
+      "orange": {
+        "right_arm": [
+          [
+            658,
+            393
+          ],
+          [
+            633,
+            562
+          ],
+          [
+            613,
+            742
+          ],
+          [
+            618,
+            798
+          ]
+        ],
+        "left_arm": [
+          [
+            890,
+            381
+          ],
+          [
+            1008,
+            505
+          ],
+          [
+            917,
+            625
+          ],
+          [
+            876,
+            618
+          ]
+        ],
+        "right_leg": [
+          [
+            708,
+            727
+          ],
+          [
+            670,
+            986
+          ],
+          [
+            602,
+            1272
+          ],
+          [
+            586,
+            1353
+          ]
+        ],
+        "left_leg": [
+          [
+            855,
+            730
+          ],
+          [
+            857,
+            985
+          ],
+          [
+            863,
+            1255
+          ],
+          [
+            926,
+            1323
+          ]
+        ],
+        "partly_hidden": []
+      }
+    },
+    {
+      "title": "Back to back",
+      "file": "poses/02-back-to-back.png",
+      "size": [
+        1122,
+        1402
+      ],
+      "contact": "The inner arm contours meet near the elbows. The exact depth of the backs is hidden.",
+      "spacing": "Trace the thumbs-up to the blue left elbow. The orange right elbow bends toward her own hip. Keep two distinct joints at the narrow seam.",
+      "feet": "Blue raises his right heel. The other three shoes have broader contact with the floor.",
+      "blue": {
+        "right_arm": [
+          [
+            378,
+            315
+          ],
+          [
+            319,
+            503
+          ],
+          [
+            246,
+            680
+          ],
+          [
+            222,
+            731
+          ]
+        ],
+        "left_arm": [
+          [
+            500,
+            319
+          ],
+          [
+            484,
+            473
+          ],
+          [
+            339,
+            396
+          ],
+          [
+            294,
+            364
+          ]
+        ],
+        "right_leg": [
+          [
+            354,
+            706
+          ],
+          [
+            250,
+            916
+          ],
+          [
+            216,
+            1208
+          ],
+          [
+            101,
+            1296
+          ]
+        ],
+        "left_leg": [
+          [
+            435,
+            711
+          ],
+          [
+            444,
+            928
+          ],
+          [
+            444,
+            1254
+          ],
+          [
+            342,
+            1338
+          ]
+        ],
+        "partly_hidden": [
+          "right_arm"
+        ]
+      },
+      "orange": {
+        "right_arm": [
+          [
+            615,
+            381
+          ],
+          [
+            544,
+            499
+          ],
+          [
+            648,
+            625
+          ],
+          [
+            690,
+            610
+          ]
+        ],
+        "left_arm": [
+          [
+            714,
+            393
+          ],
+          [
+            765,
+            555
+          ],
+          [
+            826,
+            709
+          ],
+          [
+            848,
+            762
+          ]
+        ],
+        "right_leg": [
+          [
+            659,
+            716
+          ],
+          [
+            633,
+            956
+          ],
+          [
+            603,
+            1251
+          ],
+          [
+            695,
+            1334
+          ]
+        ],
+        "left_leg": [
+          [
+            743,
+            708
+          ],
+          [
+            826,
+            950
+          ],
+          [
+            861,
+            1237
+          ],
+          [
+            987,
+            1304
+          ]
+        ],
+        "partly_hidden": [
+          "left_arm"
+        ]
+      }
+    },
+    {
+      "title": "Reach",
+      "file": "poses/03-reach.png",
+      "size": [
+        1122,
+        1402
+      ],
+      "contact": "No contact. Both right hands are open.",
+      "spacing": "Keep a gap between the fingertips. Blue shows the back of his hand and orange shows her palm. Their relaxed left hands hang below the greeting.",
+      "feet": "Keep four shoe outlines. The two forward shoes have space between their toes.",
+      "blue": {
+        "right_arm": [
+          [
+            179,
+            336
+          ],
+          [
+            131,
+            505
+          ],
+          [
+            339,
+            554
+          ],
+          [
+            385,
+            553
+          ]
+        ],
+        "left_arm": [
+          [
+            283,
+            349
+          ],
+          [
+            316,
+            535
+          ],
+          [
+            368,
+            717
+          ],
+          [
+            384,
+            770
+          ]
+        ],
+        "right_leg": [
+          [
+            177,
+            718
+          ],
+          [
+            158,
+            910
+          ],
+          [
+            69,
+            1234
+          ],
+          [
+            172,
+            1322
+          ]
+        ],
+        "left_leg": [
+          [
+            285,
+            721
+          ],
+          [
+            322,
+            934
+          ],
+          [
+            350,
+            1226
+          ],
+          [
+            467,
+            1285
+          ]
+        ],
+        "partly_hidden": [
+          "left_arm"
+        ]
+      },
+      "orange": {
+        "right_arm": [
+          [
+            816,
+            409
+          ],
+          [
+            786,
+            566
+          ],
+          [
+            682,
+            562
+          ],
+          [
+            636,
+            557
+          ]
+        ],
+        "left_arm": [
+          [
+            950,
+            409
+          ],
+          [
+            995,
+            586
+          ],
+          [
+            980,
+            746
+          ],
+          [
+            981,
+            797
+          ]
+        ],
+        "right_leg": [
+          [
+            803,
+            752
+          ],
+          [
+            727,
+            946
+          ],
+          [
+            681,
+            1252
+          ],
+          [
+            606,
+            1307
+          ]
+        ],
+        "left_leg": [
+          [
+            907,
+            754
+          ],
+          [
+            933,
+            953
+          ],
+          [
+            1032,
+            1250
+          ],
+          [
+            985,
+            1310
+          ]
+        ],
+        "partly_hidden": [
+          "right_arm"
+        ]
+      }
+    },
+    {
+      "title": "Handshake",
+      "file": "poses/04-handshake.png",
+      "size": [
+        1287,
+        1222
+      ],
+      "contact": "Right hand to right hand only.",
+      "spacing": "Follow the blue forearm into the darker hand and the orange forearm into the lighter hand. Keep both wrists separate. Some fingers disappear behind the grip.",
+      "feet": "The feet stay staggered with a clear gap between the forward shoes. There is no knee contact.",
+      "blue": {
+        "right_arm": [
+          [
+            337,
+            276
+          ],
+          [
+            410,
+            433
+          ],
+          [
+            562,
+            474
+          ],
+          [
+            611,
+            482
+          ]
+        ],
+        "left_arm": [
+          [
+            382,
+            292
+          ],
+          [
+            421,
+            461
+          ],
+          [
+            457,
+            610
+          ],
+          [
+            468,
+            662
+          ]
+        ],
+        "right_leg": [
+          [
+            296,
+            627
+          ],
+          [
+            241,
+            815
+          ],
+          [
+            136,
+            1084
+          ],
+          [
+            220,
+            1153
+          ]
+        ],
+        "left_leg": [
+          [
+            394,
+            627
+          ],
+          [
+            416,
+            806
+          ],
+          [
+            420,
+            1071
+          ],
+          [
+            529,
+            1129
+          ]
+        ],
+        "partly_hidden": [
+          "left_arm",
+          "right_arm"
+        ]
+      },
+      "orange": {
+        "right_arm": [
+          [
+            884,
+            337
+          ],
+          [
+            788,
+            457
+          ],
+          [
+            669,
+            474
+          ],
+          [
+            643,
+            478
+          ]
+        ],
+        "left_arm": [
+          [
+            1021,
+            338
+          ],
+          [
+            1050,
+            493
+          ],
+          [
+            1035,
+            652
+          ],
+          [
+            1035,
+            701
+          ]
+        ],
+        "right_leg": [
+          [
+            885,
+            649
+          ],
+          [
+            809,
+            834
+          ],
+          [
+            785,
+            1092
+          ],
+          [
+            704,
+            1140
+          ]
+        ],
+        "left_leg": [
+          [
+            967,
+            647
+          ],
+          [
+            1006,
+            846
+          ],
+          [
+            1091,
+            1090
+          ],
+          [
+            1041,
+            1148
+          ]
+        ],
+        "partly_hidden": [
+          "right_arm"
+        ]
+      }
+    },
+    {
+      "title": "Shoulder bump",
+      "file": "poses/05-shoulder-bump.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "contact": "Blue left shoulder and upper arm meet orange right shoulder and upper arm.",
+      "spacing": "The bent forearms turn away from each other. Each fist stays against its own shirt. The open wedge below the elbows keeps the hips apart.",
+      "feet": "Blue bends both knees. Orange braces on her right foot with the outside heel raised. The outer arms counterbalance the lean.",
+      "blue": {
+        "right_arm": [
+          [
+            302,
+            303
+          ],
+          [
+            214,
+            385
+          ],
+          [
+            92,
+            512
+          ],
+          [
+            56,
+            560
+          ]
+        ],
+        "left_arm": [
+          [
+            588,
+            335
+          ],
+          [
+            581,
+            516
+          ],
+          [
+            417,
+            491
+          ],
+          [
+            376,
+            473
+          ]
+        ],
+        "right_leg": [
+          [
+            285,
+            674
+          ],
+          [
+            177,
+            828
+          ],
+          [
+            109,
+            1062
+          ],
+          [
+            76,
+            1171
+          ]
+        ],
+        "left_leg": [
+          [
+            462,
+            703
+          ],
+          [
+            545,
+            877
+          ],
+          [
+            422,
+            1099
+          ],
+          [
+            491,
+            1176
+          ]
+        ],
+        "partly_hidden": []
+      },
+      "orange": {
+        "right_arm": [
+          [
+            682,
+            333
+          ],
+          [
+            656,
+            490
+          ],
+          [
+            802,
+            509
+          ],
+          [
+            835,
+            493
+          ]
+        ],
+        "left_arm": [
+          [
+            906,
+            349
+          ],
+          [
+            999,
+            458
+          ],
+          [
+            1128,
+            573
+          ],
+          [
+            1173,
+            604
+          ]
+        ],
+        "right_leg": [
+          [
+            759,
+            676
+          ],
+          [
+            702,
+            879
+          ],
+          [
+            661,
+            1112
+          ],
+          [
+            654,
+            1190
+          ]
+        ],
+        "left_leg": [
+          [
+            917,
+            658
+          ],
+          [
+            1031,
+            862
+          ],
+          [
+            1130,
+            1092
+          ],
+          [
+            1201,
+            1171
+          ]
+        ],
+        "partly_hidden": []
+      }
+    },
+    {
+      "title": "Rebound",
+      "file": "poses/06-rebound.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "contact": "No contact. The two inner elbows have separated.",
+      "spacing": "Each person moves back over the outside leg. Keep air between the bent arms. The orange ponytail moves beyond her shoulder.",
+      "feet": "Blue balances on his right leg with his left shoe airborne. Orange keeps her right toes down as she shifts toward her left foot.",
+      "blue": {
+        "right_arm": [
+          [
+            212,
+            343
+          ],
+          [
+            140,
+            407
+          ],
+          [
+            58,
+            502
+          ],
+          [
+            43,
+            540
+          ]
+        ],
+        "left_arm": [
+          [
+            434,
+            331
+          ],
+          [
+            499,
+            435
+          ],
+          [
+            421,
+            477
+          ],
+          [
+            384,
+            490
+          ]
+        ],
+        "right_leg": [
+          [
+            222,
+            631
+          ],
+          [
+            155,
+            773
+          ],
+          [
+            90,
+            1036
+          ],
+          [
+            59,
+            1106
+          ]
+        ],
+        "left_leg": [
+          [
+            361,
+            618
+          ],
+          [
+            438,
+            729
+          ],
+          [
+            361,
+            903
+          ],
+          [
+            417,
+            994
+          ]
+        ],
+        "partly_hidden": []
+      },
+      "orange": {
+        "right_arm": [
+          [
+            865,
+            361
+          ],
+          [
+            770,
+            451
+          ],
+          [
+            797,
+            494
+          ],
+          [
+            811,
+            513
+          ]
+        ],
+        "left_arm": [
+          [
+            1021,
+            379
+          ],
+          [
+            1080,
+            492
+          ],
+          [
+            1167,
+            589
+          ],
+          [
+            1194,
+            608
+          ]
+        ],
+        "right_leg": [
+          [
+            891,
+            647
+          ],
+          [
+            844,
+            845
+          ],
+          [
+            733,
+            1001
+          ],
+          [
+            701,
+            1084
+          ]
+        ],
+        "left_leg": [
+          [
+            984,
+            646
+          ],
+          [
+            1058,
+            840
+          ],
+          [
+            1141,
+            1034
+          ],
+          [
+            1187,
+            1099
+          ]
+        ],
+        "partly_hidden": []
+      }
+    }
+  ]
+}
+const poses=data.poses, get=id=>document.getElementById(id), nav=document.querySelector('nav')
+let current=0
+poses.forEach((p,i)=>{
+ const b=document.createElement('button')
+ b.textContent='0'+(i+1)
+ b.title=p.title
+ b.setAttribute('aria-label',p.title)
+ b.onclick=()=>show(i)
+ nav.append(b)
+})
+function guide(p,id,color){
+ if(get(id).getAttribute('aria-pressed')==='false')return ''
+ return ['right_arm','left_arm','right_leg','left_leg'].map(k=>{
+  const a=p[id][k]
+  const points=a.map(x=>x.join(',')).join(' ')
+  return '<g stroke-linejoin="round" stroke-linecap="round" fill="none"><title>'+id+' '+k.replace('_',' ')+'</title>'+
+   '<polyline points="'+points+'" stroke="white" stroke-width="10"/><polyline points="'+points+'" stroke="'+color+'" stroke-width="6"/>'+
+   a.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+color+'" stroke="white" stroke-width="3"/>').join('')+'</g>'
+ }).join('')
+}
+function show(n){
+ current=(n+poses.length)%poses.length
+ const p=poses[current], [w,h]=p.size
+ Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
+ document.querySelector('h1').textContent=p.title
+ for(const k of ['contact','spacing','feet'])get(k).textContent=p[k]
+ get('source').href=p.file
+ get('art').setAttribute('viewBox','0 0 '+w+' '+h)
+ get('art').setAttribute('aria-label',p.title+'. '+p.contact)
+ get('art').innerHTML='<image href="'+p.file+'" width="'+w+'" height="'+h+'"/>'+guide(p,'blue','#0842c2')+guide(p,'orange','#c43d04')
+}
+for(const id of ['blue','orange'])get(id).onclick=()=>{get(id).setAttribute('aria-pressed',get(id).getAttribute('aria-pressed')!=='true');show(current)}
+onkeydown=e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)}
+show(0)
+</script></html>
