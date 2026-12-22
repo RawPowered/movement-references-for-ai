@@ -1,0 +1,30 @@
+{
+  "purpose": "Visual reference for artists and animation tools",
+  "target_rig": {
+    "source_of_dimensions": "The character's neutral rest skeleton",
+    "preserve": ["bone lengths", "joint hierarchy", "handedness", "character-specific proportions"],
+    "solve_on_target": ["depth", "joint centers", "twist distribution", "skin deformation", "contact timing"],
+    "avoid_inferring_from_pixels": ["3D bone lengths", "muscle activation", "contact forces", "skin weights"]
+  },
+  "pose_inputs": {
+    "index": "anatomy/studies.json",
+    "collection": "sheets",
+    "use_fields": ["file", "frames"],
+    "paths_relative_to": "anatomy/",
+    "provenance": "AI-generated key poses",
+    "time_calibrated": false,
+    "synchronized_multiview": false,
+    "interpretation": "Compare silhouettes, apparent support and soft-tissue changes. Check occluded limbs against the rig."
+  },
+  "review_before_blending": [
+    {"sheet": "throw", "keys": [3,4], "reason": "Grip changes and hidden hands"},
+    {"sheet": "throw", "keys": [6,7], "reason": "Missing descent and first mat contact", "auto_interpolate": false},
+    {"sheet": "landing", "keys": [5,6,7], "reason": "Recheck heel contact and support"},
+    {"sheet": "fist", "keys": [1,8], "reason": "Right hand in pose, left in atlas figure 1121"}
+  ],
+  "reference_only": [
+    {"files": "anatomy/atlas/*.jpg", "use": "Named anatomical relationships, including deep and cut layers"},
+    {"files": "anatomy/0*.png", "use": "Annotated discussion. Arrows, text and atlas figures are separate from the body."},
+    {"files": "arena/*", "use": "Stylized staging, optional camera plans and illustrative curves. Exclude from body fitting."}
+  ]
+}

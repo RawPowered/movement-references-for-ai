@@ -11,7 +11,7 @@ Open **index.html** in this folder after downloading the repository. The ring ro
 
 ## Using the studies
 
-Start with the neutral figure, then adapt it to your character’s proportions. Track contact in world space before adding camera movement. Pin the part of the foot touching the mat and allow the heel to turn when the forefoot carries the pivot. A contact bar indicates visible support. It does not quantify pressure.
+For anatomy and surface deformation, start with the [detailed studies](../anatomy/README.md). Use the neutral figure here as a schematic scale example. Take limb lengths from your own rig. Track contact in world space before adding camera movement. Pin the part of the foot touching the mat and allow the heel to turn when the forefoot carries the pivot. A contact bar indicates visible support. It does not quantify pressure.
 
 The blue rim mark supplies a fixed direction across the ring plans. Each camera icon looks toward the two figures. Its sight lines indicate framing targets. For a stage with a radius of four meters, multiply map coordinates by 4/82 to get meters. In a Y-up engine, map the plan onto X and Z and choose a consistent forward direction.
 

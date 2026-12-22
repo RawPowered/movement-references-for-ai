@@ -1,4 +1,5 @@
 {
+  "usage": "Illustrative staging and screen-space paths only. Exclude from body fitting. See ../reference-policy.json and ../anatomy/studies.json.",
   "fps": 24,
   "units": "head lengths, screen right and up",
   "time": "t = u*u*(3-2*u), u = elapsed frames / duration",

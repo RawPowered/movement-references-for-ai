@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fighting anatomy • Movement studies</title>
+<style>
+*{box-sizing:border-box}
+:root{--teal:#006d67;--copper:#ac421e;--ink:#192e36}
+body{margin:0;background:#16272e;color:#f8f6f1;font:16px Arial,sans-serif}
+nav,section{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:14px auto;padding:0 14px;max-width:1680px}
+button,a,select{border:1px solid #607279;border-radius:6px;padding:9px 12px;background:#253941;color:inherit;text-decoration:none;font:inherit;cursor:pointer;max-width:100%}
+button:hover,a:hover{background:#396265}button[aria-pressed=true]{background:#96e2ce;color:#12262c}
+nav strong{font-size:14px;letter-spacing:2px;margin-right:auto}
+#mat{margin:auto;position:relative}main{position:absolute;transform-origin:top left;color:var(--ink);width:1680px;height:1120px;background:#f8f6ef;padding:40px 50px 28px}
+header,footer,.legend{display:flex;justify-content:space-between;align-items:center}
+header{border-top:4px solid var(--ink);padding-top:16px;font-weight:bold;letter-spacing:3px;font-size:18px;text-transform:uppercase}
+header span{color:var(--teal)}
+h1{font:normal 59px Georgia,serif;letter-spacing:-1.6px;margin:13px 0 22px;line-height:1.1}
+.workspace{display:grid;grid-template-columns:1020px 520px;gap:40px;height:851px}
+#photos{display:grid;width:1020px;height:662px;gap:5px;align-content:center;background:#f8f6ef}
+figure{margin:0;position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+figure svg{width:100%;height:100%;display:block}
+figcaption{position:absolute;top:13px;left:13px;background:#13272de8;color:white;border-radius:3px;padding:7px 12px;white-space:pre;font-size:17px;font-weight:bold;letter-spacing:.7px}
+figcaption+figcaption{left:52%}
+.secondary{background:#e8ede6;border-left:5px solid var(--teal);padding:17px 22px;margin-top:26px}
+.context{display:grid;grid-template-columns:repeat(3,1fr);height:342px;gap:5px;margin-bottom:5px;background:#e8ede6}
+.context figure{background:#e8ede6}
+.context figcaption{background:var(--ink);top:8px;left:8px}
+
+.legend{font-size:17px;letter-spacing:.15px;height:48px;justify-content:flex-start;gap:10px}
+.legend b{display:inline-block;background:#bd441b;width:34px;height:5px;border-radius:6px;margin-left:13px}
+.legend .pin{background:#006862;margin-left:25px}
+.legend span{margin-left:auto;color:#526367}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:38px;border-top:1px solid #acb7b3;padding-top:16px}
+h2{font:bold 17px Arial;letter-spacing:2px;color:var(--teal);margin:0 0 7px;text-transform:uppercase}
+main[data-study="3"] .notes p{font-size:23px}h2.warm{color:var(--copper)}
+p{font:21px/1.31 Arial;margin:0}
+aside{display:flex;flex-direction:column;gap:20px}
+aside .art{display:flex;background:white;height:455px;padding:14px;align-items:center;justify-content:center;flex-shrink:0}
+aside svg{height:100%;width:100%}
+aside p{font-size:21px;line-height:1.34}
+aside>div:last-child{border-top:1px solid #acb7b3;padding-top:18px}
+footer{position:absolute;left:50px;right:50px;bottom:25px;border-top:2px solid var(--ink);padding-top:14px;font-size:16px;color:#43565b}
+.hide .guide,.hide figcaption,.hide .legend>*{visibility:hidden}
+#keys{justify-content:center}#keys span{color:#b4ccc9;font-weight:600}
+#inspect{max-width:1350px;padding:0 16px 16px;margin:auto}
+#inspect svg{display:block;width:100%;height:min(67vh,820px)}
+#caption{margin:12px auto;text-align:center;color:#c3e2dd;max-width:960px}
+#extra{justify-content:center;font-size:14px}
+[hidden]{display:none!important}
+</style>
+<nav><strong>FIGHTING ANATOMY</strong><select aria-label="Study" id="which"></select>
+<button id="prev" aria-label="Previous study">←</button><button id="next" aria-label="Next study">→</button>
+<button id="toggle" aria-pressed="true">Guides</button><button id="mode" aria-pressed="false">Step through poses</button>
+<a id="raw" target="_blank">Clean source ↗</a><a id="plate" download>Plate PNG ↓</a></nav>
+<div id="mat"><main></main></div>
+<div id="inspect" hidden><section id="keys"></section><div id="pose"></div><p id="caption"></p></div>
+<section id="extra"></section>
+<script id="data" type="application/json">{
+  "use": "Art reference for a target rig. AI poses and hand-drawn guides are illustrative. No calibrated 3D motion, tissue forces or bone dimensions.",
+  "source_of_proportions": "Target skeleton in neutral pose. Preserve its segment lengths.",
+  "coordinates": "Crops are x y width height in source pixels. Guides use local crop pixels with y down. Atlas regions use fractions. Keys start at 1.",
+  "legend": {
+    "arcs": "Suggested screen-space direction only. No timing or distance.",
+    "contacts": "Selected visible contact areas, no pressure values.",
+    "visible": "Visual observation in synthetic image.",
+    "anatomy": "General anatomical context, muscle use inferred.",
+    "rig_check": "Suggested deformation check."
+  },
+  "atlas": {
+    "1105": "atlas/1105_Anterior_and_Posterior_Views_of_Muscles.jpg",
+    "1112": "atlas/1112_Muscles_of_the_Abdomen.jpg",
+    "1117": "atlas/1117_Muscles_of_the_Neck_and_Back.jpg",
+    "1118": "atlas/1118_Muscles_that_Position_the_Pectoral_Girdle.jpg",
+    "1119": "atlas/1119_Muscles_that_Move_the_Humerus.jpg",
+    "1120": "atlas/1120_Muscles_that_Move_the_Forearm.jpg",
+    "1121": "atlas/1121_Intrinsic_Muscles_of_the_Hand.jpg",
+    "1122": "atlas/1122_Gluteal_Muscles_that_Move_the_Femur.jpg",
+    "1123": "atlas/1123_Muscles_of_the_Leg_that_Move_the_Foot_and_Toes.jpg",
+    "1124": "atlas/1124_Intrinsic_Muscles_of_the_Foot.jpg",
+    "701": "atlas/701_Axial_Skeleton-01.jpg",
+    "801": "atlas/801_Appendicular_Skeleton.jpg",
+    "806": "atlas/806_Hand_and_Wrist.jpg",
+    "807": "atlas/807_Pelvis.jpg",
+    "812": "atlas/812_Bones_of_the_Foot.jpg",
+    "914": "atlas/914_Shoulder_Joint.jpg",
+    "916": "atlas/916_Hip_Joint.jpg",
+    "917": "atlas/917_Knee_Joint.jpg",
+    "919": "atlas/919_Ankle_Feet_Joints.jpg"
+  },
+  "sheets": {
+    "lift": {
+      "title": "Lift detail",
+      "file": "poses/lift.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "frames": [
+        {
+          "key": 1,
+          "crop": [
+            4,
+            4,
+            1528,
+            1016
+          ],
+          "cue": "Both teal soles are down. The far arm of orange is hidden. Fit the unseen joints on your own rig."
+        }
+      ]
+    },
+    "throw": {
+      "title": "Hip throw",
+      "file": "poses/throw-8.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "frames": [
+        {
+          "key": 1,
+          "crop": [
+            4,
+            4,
+            619,
+            306
+          ],
+          "cue": "Both athletes stand on two feet. Leave room for a step between the stances."
+        },
+        {
+          "key": 2,
+          "crop": [
+            631,
+            4,
+            619,
+            306
+          ],
+          "cue": "The gap closes. Both sets of knees stay soft as the arms make contact."
+        },
+        {
+          "key": 3,
+          "crop": [
+            4,
+            318,
+            619,
+            306
+          ],
+          "cue": "Teal turns away. The feet change direction. The grips are partly hidden and differ in the next pose."
+        },
+        {
+          "key": 4,
+          "crop": [
+            631,
+            318,
+            619,
+            306
+          ],
+          "cue": "Teal lowers the pelvis. Orange still touches the floor with the toes. Rebuild the intervening grip on the rig."
+        },
+        {
+          "key": 5,
+          "crop": [
+            4,
+            631,
+            619,
+            306
+          ],
+          "cue": "The trailing feet clear the floor. Check the contact between the lower abdomen and the supporting hip."
+        },
+        {
+          "key": 6,
+          "crop": [
+            631,
+            631,
+            619,
+            306
+          ],
+          "cue": "Orange rolls forward as teal folds. The legs are still airborne. Stop here before planning the descent."
+        },
+        {
+          "key": 7,
+          "crop": [
+            4,
+            944,
+            619,
+            306
+          ],
+          "cue": "Orange is already on the mat. The intervening rotation and first contact are missing. Insert both before blending."
+        },
+        {
+          "key": 8,
+          "crop": [
+            631,
+            944,
+            619,
+            306
+          ],
+          "cue": "The hand releases. Orange props up on one arm as the torso rises. Teal steps clear."
+        }
+      ]
+    },
+    "push": {
+      "title": "Palm push",
+      "file": "poses/push-8.png",
+      "size": [
+        1774,
+        887
+      ],
+      "frames": [
+        {
+          "key": 1,
+          "crop": [
+            4,
+            4,
+            436,
+            436
+          ],
+          "cue": "The feet are staggered. Use this stance to check the starting reach of the arms."
+        },
+        {
+          "key": 2,
+          "crop": [
+            448,
+            4,
+            436,
+            436
+          ],
+          "cue": "The lead foot steps forward. Its sole is still clear of the mat."
+        },
+        {
+          "key": 3,
+          "crop": [
+            891,
+            4,
+            436,
+            436
+          ],
+          "cue": "The lead foot settles as both elbows draw back. Observe the exposed folds beside the tank."
+        },
+        {
+          "key": 4,
+          "crop": [
+            1334,
+            4,
+            436,
+            436
+          ],
+          "cue": "The pelvis lowers further. The rear heel lifts while the front sole stays down."
+        },
+        {
+          "key": 5,
+          "crop": [
+            4,
+            448,
+            436,
+            436
+          ],
+          "cue": "The near elbow travels ahead of the ribs. The far arm is partly hidden."
+        },
+        {
+          "key": 6,
+          "crop": [
+            448,
+            448,
+            436,
+            436
+          ],
+          "cue": "The palms reach chest height. The near shoulder travels forward around the ribs."
+        },
+        {
+          "key": 7,
+          "crop": [
+            891,
+            448,
+            436,
+            436
+          ],
+          "cue": "The elbows bend again. The rear heel remains raised for this beat."
+        },
+        {
+          "key": 8,
+          "crop": [
+            1334,
+            448,
+            436,
+            436
+          ],
+          "cue": "The stance shortens and the rear heel lowers. Restore the guard without sliding a planted foot."
+        }
+      ]
+    },
+    "landing": {
+      "title": "Kick recovery",
+      "file": "../landing-0.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "frames": [
+        {
+          "key": 1,
+          "crop": [
+            4,
+            4,
+            376,
+            504
+          ],
+          "cue": "One foot supports the body. The lifted knee is high."
+        },
+        {
+          "key": 2,
+          "crop": [
+            388,
+            4,
+            376,
+            504
+          ],
+          "cue": "The knee descends as the shin folds back."
+        },
+        {
+          "key": 3,
+          "crop": [
+            772,
+            4,
+            376,
+            504
+          ],
+          "cue": "The returning toes pass behind the standing leg."
+        },
+        {
+          "key": 4,
+          "crop": [
+            1156,
+            4,
+            376,
+            504
+          ],
+          "cue": "The trailing toes hover just above the mat."
+        },
+        {
+          "key": 5,
+          "crop": [
+            4,
+            516,
+            376,
+            504
+          ],
+          "cue": "The toes appear to meet the mat before the heel."
+        },
+        {
+          "key": 6,
+          "crop": [
+            388,
+            516,
+            376,
+            504
+          ],
+          "cue": "Both heels appear lifted here. Check balance before copying the pose."
+        },
+        {
+          "key": 7,
+          "crop": [
+            772,
+            516,
+            376,
+            504
+          ],
+          "cue": "The trailing heel is nearer the ground and the stance widens."
+        },
+        {
+          "key": 8,
+          "crop": [
+            1156,
+            516,
+            376,
+            504
+          ],
+          "cue": "Both soles settle. Check knee alignment from a second view."
+        }
+      ]
+    },
+    "fist": {
+      "title": "Finger closure",
+      "file": "../fist-0.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "frames": [
+        {
+          "key": 1,
+          "crop": [
+            4,
+            4,
+            376,
+            504
+          ],
+          "cue": "Open palm. Check the staggered fingertip heights."
+        },
+        {
+          "key": 2,
+          "crop": [
+            388,
+            4,
+            376,
+            504
+          ],
+          "cue": "The fingers draw closer together."
+        },
+        {
+          "key": 3,
+          "crop": [
+            772,
+            4,
+            376,
+            504
+          ],
+          "cue": "The fingertips tip toward the viewer."
+        },
+        {
+          "key": 4,
+          "crop": [
+            1156,
+            4,
+            376,
+            504
+          ],
+          "cue": "The pads begin to face the palm."
+        },
+        {
+          "key": 5,
+          "crop": [
+            4,
+            516,
+            376,
+            504
+          ],
+          "cue": "The middle knuckles flex and the thumb stays clear."
+        },
+        {
+          "key": 6,
+          "crop": [
+            388,
+            516,
+            376,
+            504
+          ],
+          "cue": "The fingers tuck into the palm."
+        },
+        {
+          "key": 7,
+          "crop": [
+            772,
+            516,
+            376,
+            504
+          ],
+          "cue": "The thumb moves across from its base."
+        },
+        {
+          "key": 8,
+          "crop": [
+            1156,
+            516,
+            376,
+            504
+          ],
+          "cue": "The thumb lies outside the folded fingers. Verify digit identity on the target hand."
+        }
+      ]
+    },
+    "shoulders": {
+      "title": "Shoulder comparison",
+      "file": "poses/shoulders.png",
+      "size": [
+        1774,
+        887
+      ],
+      "frames": [
+        {
+          "key": 1,
+          "crop": [
+            4,
+            4,
+            879,
+            879
+          ],
+          "cue": "Elbows behind the ribs."
+        },
+        {
+          "key": 2,
+          "crop": [
+            891,
+            4,
+            879,
+            879
+          ],
+          "cue": "Arms reaching forward."
+        }
+      ]
+    }
+  },
+  "plates": [
+    {
+      "id": "01-load",
+      "title": "Where the weight meets the hip",
+      "move": "Hip throw   /   Lift",
+      "source": "lift",
+      "layout": [
+        1,
+        1
+      ],
+      "photos": [
+        {
+          "key": 1,
+          "label": "05   /   Lift detail",
+          "arcs": [
+            "M 1340 387 Q 1220 144 931 128",
+            "M 613 520 Q 637 408 742 370"
+          ],
+          "contacts": [
+            [
+              265,
+              994,
+              429,
+              985
+            ],
+            [
+              878,
+              1001,
+              960,
+              1000
+            ]
+          ],
+          "crop": [
+            0,
+            0,
+            1536,
+            1024
+          ]
+        }
+      ],
+      "figure": "1122",
+      "region": [
+        0.47,
+        0.514,
+        0.53,
+        0.485
+      ],
+      "visible": "Both teal feet stay down. The orange shirt bunches along a short, curved strip above the supporting thigh. Both trailing feet clear the mat.",
+      "motion_cue": "Let the pelvis rise beneath the partner as the torso turns. Keep a broad contact patch and allow the fabric to slide across it.",
+      "anatomy": "The femoral head sits inside the pelvis. The outer hip contour comes from tissue over the greater trochanter and gluteal muscles. The deep view shows cut layers.",
+      "rig_check": "Place the hip pivot inside the socket. Compress the surface at contact while preserving the length of both femurs. Check the far thigh for clipping.",
+      "related_figures": [
+        "916",
+        "807",
+        "1105"
+      ]
+    },
+    {
+      "id": "02-turn",
+      "title": "How the ribs turn over the pelvis",
+      "move": "Hip throw   /   Transfer",
+      "source": "throw",
+      "layout": [
+        2,
+        2
+      ],
+      "photos": [
+        {
+          "key": 3,
+          "label": "03   /   Turn",
+          "arcs": [
+            "M 198 148 Q 149 98 189 48"
+          ],
+          "contacts": []
+        },
+        {
+          "key": 4,
+          "label": "04   /   Load",
+          "arcs": [
+            "M 386 55 Q 444 91 425 143"
+          ],
+          "contacts": [
+            [
+              177,
+              301,
+              229,
+              299
+            ],
+            [
+              385,
+              302,
+              397,
+              302
+            ],
+            [
+              476,
+              296,
+              499,
+              296
+            ]
+          ]
+        },
+        {
+          "key": 5,
+          "label": "05   /   Float",
+          "arcs": [
+            "M 532 105 Q 500 32 414 29"
+          ],
+          "contacts": [
+            [
+              185,
+              300,
+              241,
+              299
+            ],
+            [
+              394,
+              301,
+              418,
+              301
+            ]
+          ]
+        },
+        {
+          "key": 6,
+          "label": "06   /   Roll",
+          "arcs": [
+            "M 278 12 Q 184 9 129 84"
+          ],
+          "contacts": [
+            [
+              171,
+              301,
+              221,
+              300
+            ],
+            [
+              359,
+              301,
+              398,
+              301
+            ]
+          ]
+        }
+      ],
+      "figure": "1112",
+      "region": [
+        0,
+        0,
+        1,
+        0.455
+      ],
+      "visible": "The orange toes leave the mat between 04 and 05. By 06 the hips have risen above the shoulders, while the head moves down and left.",
+      "motion_cue": "Turn the rib cage a little ahead of the belt line. Shorten the inside waist and lengthen the opposite flank. Keep the ribs rounded.",
+      "anatomy": "External and internal obliques run in different directions. For a left turn of the chest relative to the pelvis, the right external and left internal obliques can work together.",
+      "rig_check": "Keep the two torsos separate in depth. The next source pose is already on the floor. Add the missing rotation and contact poses before interpolation.",
+      "related_figures": [
+        "1117",
+        "701",
+        "807"
+      ]
+    },
+    {
+      "id": "03-scapula",
+      "title": "How the shoulder blade glides",
+      "move": "Palm push   /   Reach",
+      "source": "shoulders",
+      "layout": [
+        1,
+        1
+      ],
+      "photos": [
+        {
+          "key": 1,
+          "label": "Gather|Reach",
+          "arcs": [
+            "M 529 432 Q 478 424 435 465",
+            "M 1270 469 Q 1396 538 1503 427"
+          ],
+          "contacts": [],
+          "crop": [
+            0,
+            0,
+            1774,
+            887
+          ]
+        }
+      ],
+      "figure": "1118",
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "visible": "The near shoulder draws toward the tank strap during the gather. At reach, the exposed back widens and the groove beside the shoulder blade softens.",
+      "motion_cue": "Carry the shoulder around the rib cage as the elbow opens. Let the upper arm follow the moving socket. Keep the base of the neck quiet.",
+      "anatomy": "Serratus anterior wraps from the ribs to the inner border of the scapula. It helps guide the blade forward along the rib cage. The clavicle also moves at the sternum.",
+      "rig_check": "Check the armpit from behind and below. Preserve the rounded deltoid and let the back skin slide. A fixed crease beside the strap will look carved in.",
+      "related_figures": [
+        "914",
+        "1119",
+        "1105"
+      ],
+      "second_view": [
+        "Overhead view",
+        "Compare the two shoulder tips against the rib cage. Look for forward travel of the shoulder before adding more elbow extension to the reach."
+      ]
+    },
+    {
+      "id": "04-stance",
+      "title": "Where the stance takes the load",
+      "move": "Palm push   /   Step",
+      "source": "push",
+      "layout": [
+        3,
+        1
+      ],
+      "photos": [
+        {
+          "key": 2,
+          "label": "02   /   Step",
+          "arcs": [
+            "M 288 289 Q 350 309 350 348"
+          ],
+          "contacts": [
+            [
+              82,
+              411,
+              131,
+              411
+            ]
+          ],
+          "crop": [
+            455,
+            5,
+            416,
+            432
+          ]
+        },
+        {
+          "key": 4,
+          "label": "04   /   Lower",
+          "arcs": [
+            "M 106 112 Q 75 162 92 207"
+          ],
+          "contacts": [
+            [
+              66,
+              410,
+              91,
+              410
+            ],
+            [
+              271,
+              415,
+              338,
+              415
+            ]
+          ],
+          "crop": [
+            1342,
+            5,
+            416,
+            432
+          ]
+        },
+        {
+          "key": 6,
+          "label": "06   /   Reach",
+          "arcs": [
+            "M 269 51 Q 307 24 356 51"
+          ],
+          "contacts": [
+            [
+              41,
+              410,
+              68,
+              410
+            ],
+            [
+              267,
+              415,
+              332,
+              415
+            ]
+          ],
+          "crop": [
+            460,
+            448,
+            416,
+            432
+          ]
+        }
+      ],
+      "figure": "917",
+      "region": [
+        0,
+        0.492,
+        0.502,
+        0.508
+      ],
+      "visible": "The front heel is clear in 02. By 04 the front knee bends over the foot while the rear heel rises. At reach the feet still span a wide base.",
+      "motion_cue": "Move the pelvis down and forward as the front sole settles. Let the rear leg lengthen through hip and knee extension. Keep its forefoot in contact.",
+      "anatomy": "The patella glides against the femur as the knee bends. The quadriceps tendon above it and patellar ligament below it connect the thigh muscles to the tibia.",
+      "rig_check": "Preserve the kneecap as a firm landmark. Soften the tissue behind the bent knee. Track the knee in a second view before deciding how much it turns.",
+      "related_figures": [
+        "1122",
+        "916",
+        "919"
+      ],
+      "second_view": [
+        "Front view",
+        "Check the line from hip to kneecap to ankle as the lead leg takes weight. Keep the foot stable while the thigh changes angle in the socket."
+      ]
+    },
+    {
+      "id": "05-heel",
+      "title": "From the toes to the heel",
+      "move": "Kick recovery   /   Touchdown",
+      "source": "landing",
+      "layout": [
+        3,
+        1
+      ],
+      "photos": [
+        {
+          "key": 4,
+          "label": "04   /   Hover",
+          "arcs": [
+            "M 35 134 Q 17 175 45 202"
+          ],
+          "contacts": [
+            [
+              126,
+              229,
+              193,
+              229
+            ]
+          ],
+          "crop": [
+            1158,
+            240,
+            370,
+            263
+          ]
+        },
+        {
+          "key": 5,
+          "label": "05   /   Touch",
+          "arcs": [
+            "M 33 149 Q 12 180 33 205"
+          ],
+          "contacts": [
+            [
+              68,
+              220,
+              94,
+              220
+            ],
+            [
+              142,
+              220,
+              205,
+              220
+            ]
+          ],
+          "crop": [
+            7,
+            760,
+            370,
+            254
+          ]
+        },
+        {
+          "key": 8,
+          "label": "08   /   Settle",
+          "arcs": [
+            "M 24 157 Q 9 186 30 213"
+          ],
+          "contacts": [
+            [
+              58,
+              220,
+              112,
+              220
+            ],
+            [
+              189,
+              220,
+              253,
+              220
+            ]
+          ],
+          "crop": [
+            1158,
+            760,
+            370,
+            254
+          ]
+        }
+      ],
+      "figure": "1123",
+      "region": [
+        0.362,
+        0,
+        0.348,
+        1
+      ],
+      "visible": "Watch the foot on the left. The toes approach first. The heel is high at contact, then the sole flattens as the stance opens.",
+      "motion_cue": "Roll down through the forefoot and let the shin travel over the ankle. Follow the moving contact patch. The heel takes a short curved path.",
+      "anatomy": "Gastrocnemius and soleus share the Achilles tendon at the heel. They can control forward shin travel as the ankle bends. The narrow tendon sits below the calf belly.",
+      "rig_check": "Allow a small change in arch height and heel-pad thickness. Inspect a floor-level view for gaps. These frames cannot tell you the pressure under each foot.",
+      "related_figures": [
+        "812",
+        "919",
+        "1124"
+      ],
+      "context_keys": [
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "id": "06-fist",
+      "title": "How the fingers close into the palm",
+      "move": "Fist   /   Closure",
+      "source": "fist",
+      "layout": [
+        3,
+        1
+      ],
+      "photos": [
+        {
+          "key": 3,
+          "label": "03   /   Fold",
+          "arcs": [
+            "M 301 55 Q 359 101 309 179"
+          ],
+          "contacts": []
+        },
+        {
+          "key": 5,
+          "label": "05   /   Curl",
+          "arcs": [
+            "M 175 181 Q 190 227 172 276"
+          ],
+          "contacts": []
+        },
+        {
+          "key": 8,
+          "label": "08   /   Oppose",
+          "arcs": [
+            "M 58 153 Q 117 59 204 106"
+          ],
+          "contacts": []
+        }
+      ],
+      "figure": "1121",
+      "region": [
+        0,
+        0,
+        1,
+        0.563
+      ],
+      "visible": "The fingertips become visible at different heights. The thumb stays outside while the fingers fold, then its pad crosses the front of the fist.",
+      "motion_cue": "Flex the base, middle and end joints with slightly different timing for each finger. Turn the thumb from its base and let the heel of the palm round forward.",
+      "anatomy": "The long finger flexors pull through tendons from the forearm. The thenar muscles help bring the thumb across the palm. The atlas shows a left hand. The pose shows a right hand.",
+      "rig_check": "Keep each phalanx at its rest length. Check the finger pads for overlap from the side. Let the skin bunch at the creases and spread over the knuckles.",
+      "related_figures": [
+        "806",
+        "1120",
+        "1105"
+      ],
+      "second_view": [
+        "Thumb-side view",
+        "Look for three changing angles in each long finger. The knuckle, middle joint and fingertip joint each bend around a separate axis. The thumb has two phalanges."
+      ]
+    }
+  ],
+  "sizes": {
+    "1105": [
+      1264,
+      2845
+    ],
+    "1112": [
+      1046,
+      1351
+    ],
+    "1117": [
+      2252,
+      2617
+    ],
+    "1118": [
+      2192,
+      1004
+    ],
+    "1119": [
+      2229,
+      2371
+    ],
+    "1120": [
+      2381,
+      2938
+    ],
+    "1121": [
+      2083,
+      2033
+    ],
+    "1122": [
+      1713,
+      2175
+    ],
+    "1123": [
+      2279,
+      1358
+    ],
+    "1124": [
+      2083,
+      1592
+    ],
+    "701": [
+      2406,
+      2447
+    ],
+    "801": [
+      1190,
+      1211
+    ],
+    "806": [
+      1954,
+      1573
+    ],
+    "807": [
+      1153,
+      785
+    ],
+    "812": [
+      2232,
+      1640
+    ],
+    "914": [
+      1376,
+      1006
+    ],
+    "916": [
+      1105,
+      2030
+    ],
+    "917": [
+      2250,
+      1725
+    ],
+    "919": [
+      1481,
+      1677
+    ]
+  }
+}</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent),main=document.querySelector('main')
+let current=0,key=1,step=false
+function fit(){
+ const scale=Math.min(innerWidth/1680,1)
+ $('mat').style.cssText='width:'+scale*1680+'px;height:'+scale*1120+'px'
+ main.style.transform='scale('+scale+')'
+}
+addEventListener('resize',fit)
+const svg=(url,size,rect,inside='')=>`<svg viewBox="0 0 ${rect[2]} ${rect[3]}" xmlns="http://www.w3.org/2000/svg"><svg width="${rect[2]}" height="${rect[3]}" overflow="hidden"><image href="${url}" x="${-rect[0]}" y="${-rect[1]}" width="${size[0]}" height="${size[1]}"/></svg>${inside}</svg>`
+function draw(photo,sheet,idx){
+ const rect=photo.crop||sheet.frames[photo.key-1].crop
+ const k=rect[2]/(data.plates[current].layout[0]===1?1000:data.plates[current].layout[0]===2?510:336)
+ const ink=(c,w)=>photo.arcs.map(d=>`<path d="${d}" stroke="${c}" stroke-width="${k*w}" marker-end="url(#a${idx}-${w})"/>`).join('')+photo.contacts.map(([a,b,x,y])=>`<path d="M${a} ${b} L${x} ${y}" stroke="${w===9?'white':'#006862'}" stroke-width="${k*(w+1)}"/>`).join('')
+ const marks=`<defs>${[9,5].map(w=>`<marker id="a${idx}-${w}" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 20 20" refX="16" refY="10" markerWidth="${k*(w===9?27:20)}" markerHeight="${k*(w===9?27:20)}"><path d="M1 1 L20 10 L1 19 L5 10Z" fill="${w===9?'white':'#bd441b'}"/></marker>`).join('')}</defs><g class="guide" fill="none" stroke-linejoin="round" stroke-linecap="round">${ink('white',9)}${ink('#bd441b',5)}</g>`
+ return '<figure>'+svg(sheet.file,sheet.size,rect,marks) + photo.label.split('|').filter(Boolean).map(t=>'<figcaption>'+t+'</figcaption>').join('')+'</figure>'
+}
+const note=(h,txt,warm=false)=>`<div><h2 class="${warm?'warm':''}">${h}</h2><p>${txt}</p></div>`
+function show(n){
+ current=(n+data.plates.length)%data.plates.length
+ $('which').value=current
+ const p=data.plates[current],s=data.sheets[p.source],size=data.sizes[p.figure],r=p.region.map((v,i)=>v*size[i%2])
+ const count=p.layout[0],height=[662,620,508,429,257,451][current]
+ main.dataset.study=current;main.innerHTML=`<header><span>Fighting anatomy &nbsp; / &nbsp; Study 0${current+1}</span>${p.move}</header>
+ <h1>${p.title}</h1>
+ <div class="workspace"><article>${p.context_keys?'<div class="context">'+p.context_keys.map((k,i)=>draw({key:k,label:p.photos[i].label,arcs:[],contacts:[]},s,i+10)).join('')+'</div>':''}<div id="photos"  style="grid-template-columns:repeat(${count},1fr);grid-template-rows:repeat(${p.layout[1]},${height/p.layout[1]}px);height:${height+(p.layout[1]-1)*5}px">${p.photos.map((o,i)=>draw(p.context_keys?{...o,label:""}:o,s,i)).join('')}</div>
+ <div class="legend"><b></b>Suggested motion ${p.photos.some(o=>o.contacts.length)?'<b class="pin"></b>Mat contact':''}<span>AI pose study &nbsp; / &nbsp; ${p.source==='shoulders'?'Rear oblique':p.source==='lift'?'Three-quarter view':p.source==='fist'?'Right palm':'Selected poses'}</span></div>
+ <div class="notes">${note('On the surface',p.visible)}${note('Motion cue',p.motion_cue,true)}</div>${p.second_view?'<div class="secondary">'+note(...p.second_view)+'</div>':''}</article>
+ <aside><div class="art">${svg(data.atlas[p.figure],size,r)}</div>${note('Beneath the surface',p.anatomy)}${note('Rig check',p.rig_check,true)}</aside></div>
+ <footer><span>Use your character’s rest lengths. Arrows show direction only. Muscle action is inferred.</span><span>Atlas detail &nbsp; / &nbsp; OpenStax · Anatomy and Physiology 2e · CC BY 4.0</span></footer>`
+ $('raw').href=s.file
+ $('plate').href=p.id+'.png'
+ $('extra').innerHTML=[p.figure,...p.related_figures].map(id=>`<a href="${data.atlas[id]}" target="_blank">${data.atlas[id].split('/')[1].split('_').slice(1).join(' ').split('.')[0].split('-')[0]} ↗</a>`).join('')+'<a href="README.md">Credits</a>'
+ key=[5,3,3,2,4,3][current]
+ inspect()
+ fit()
+}
+function inspect(){
+ $('inspect').hidden=!step
+ $('mat').hidden=step
+ $('toggle').disabled=step
+ $('mode').setAttribute('aria-pressed',step)
+ if(!step)return
+ const s=data.sheets[['throw','throw','push','push','landing','fist'][current]]
+ $('keys').innerHTML='<span>'+s.title+'</span>'+s.frames.map(o=>`<button onclick="key=${o.key};inspect()" aria-pressed="${o.key===key}">${o.key}</button>`).join('')
+ $('pose').innerHTML=svg(s.file,s.size,s.frames[key-1].crop)
+ $('caption').textContent=s.frames[key-1].cue
+}
+$('which').innerHTML=data.plates.map((p,i)=>`<option value="${i}">0${i+1} · ${p.title}</option>`).join('')
+$('which').onchange=e=>show(+e.target.value)
+$('prev').onclick=()=>show(current-1)
+$('next').onclick=()=>show(current+1)
+$('mode').onclick=()=>{step=!step;inspect()}
+$('toggle').onclick=()=>{$('toggle').setAttribute('aria-pressed',!main.classList.toggle('hide'))}
+onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return
+ if(e.key==='Escape'){step=false;inspect();return}
+ const d=({'ArrowLeft':-1,'ArrowRight':1})[e.key]
+ if(d){e.preventDefault();if(step){key=Math.min(8,Math.max(1,key+d));inspect()}else show(current+d)}
+}
+show(0)
+</script></html>

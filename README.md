@@ -6,6 +6,10 @@
 
 Use the arrow keys to step through poses and the space bar to play or pause. Select **Footwork** for a closer look at ground contact or **All 8** for the entire sequence.
 
+## Fighting anatomy
+
+[Six large anatomy plates and clean pose images](anatomy/README.md) cover the hip throw, palm push, foot contact and finger closure. Open **anatomy/index.html** to step through the poses or hide the guides. [Start here for AI inputs](reference-policy.json). Keep the target rig’s proportions and use the clean files for silhouette and motion.
+
 ## Combat in the round
 
 [Open the four illustrated studies](arena/README.md) for muscle landmarks, a hip throw, a fantasy palm release and motion curves. The separate **arena/index.html** viewer includes rotating camera maps.
